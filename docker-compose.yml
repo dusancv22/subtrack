@@ -1,0 +1,57 @@
+# Docker Compose configuration for SubTrack
+version: '3.8'
+
+services:
+  subtrack:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NODE_ENV: production
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}
+        VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY}
+        VITE_APP_URL: ${VITE_APP_URL}
+    ports:
+      - "80:80"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/health-check.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.subtrack.rule=Host(`${DOMAIN:-localhost}`)"
+      - "traefik.http.services.subtrack.loadbalancer.server.port=80"
+    networks:
+      - subtrack-network
+
+  # Optional: Reverse proxy (Traefik)
+  traefik:
+    image: traefik:v2.10
+    profiles:
+      - proxy
+    command:
+      - "--api.insecure=true"
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.websecure.address=:443"
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080" # Traefik dashboard
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - subtrack-network
+
+networks:
+  subtrack-network:
+    driver: bridge
+
+# Development override (use with docker-compose -f docker-compose.yml -f docker-compose.dev.yml up)
+# Create docker-compose.dev.yml for development-specific settings

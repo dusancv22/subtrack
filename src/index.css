@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Surfaces */
+    --background: 0 0% 100%;            /* white */
+    --canvas: 210 40% 98%;              /* slate-50, app canvas behind surfaces */
+    --foreground: 222.2 47.4% 11.2%;    /* slate-900 */
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 47.4% 11.2%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 47.4% 11.2%;
+
+    /* Accent: #2563eb */
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Neutrals */
+    --secondary: 210 40% 96.1%;         /* slate-100 */
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%; /* slate-500 */
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    /* Meaning */
+    --destructive: 0 72.2% 50.6%;       /* red-600 */
+    --destructive-foreground: 0 0% 100%;
+
+    /* Lines */
+    --border: 214.3 31.8% 91.4%;        /* slate-200 */
+    --input: 212.7 26.8% 83.9%;         /* slate-300 */
+    --ring: 221.2 83.2% 53.3%;
+
+    --radius: 0.5rem;                   /* 8px controls; cards use rounded-xl (12px) */
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --canvas: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-blue-100 text-slate-900;
+  }
+}
+
+@layer components {
+  .container {
+    @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* A white surface: 1px border, 12px radius, near-invisible shadow */
+  .panel {
+    @apply rounded-xl border border-slate-200 bg-white shadow-xs;
+  }
+
+  .panel-header {
+    @apply flex min-h-[52px] items-center justify-between gap-4 border-b border-slate-200 px-5 py-3;
+  }
+
+  .panel-title {
+    @apply text-sm font-semibold text-slate-900;
+  }
+
+  .page-title {
+    @apply text-2xl font-semibold tracking-tight text-slate-900;
+  }
+
+  .page-description {
+    @apply mt-1 text-sm text-slate-500;
+  }
+
+  /* Segmented control (view switchers, range pickers) */
+  .segmented {
+    @apply inline-flex items-center gap-0.5 rounded-lg border border-slate-200 bg-slate-100/70 p-0.5;
+  }
+
+  .segmented-item {
+    @apply inline-flex h-7 items-center justify-center whitespace-nowrap rounded-md px-3 text-[13px] font-medium text-slate-600 transition-colors hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1;
+  }
+
+  .segmented-item[data-active="true"] {
+    @apply bg-white text-slate-900 shadow-sm ring-1 ring-slate-200;
+  }
+
+  /* Small text link used for secondary actions inside panels */
+  .link-action {
+    @apply rounded text-[13px] font-medium text-blue-600 transition-colors hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+}
+
+/* Custom scrollbar styles */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-slate-300;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

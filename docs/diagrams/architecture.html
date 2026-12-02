@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!--
+  SubTrack architecture diagram (source for docs/images/architecture-light.png and -dark.png).
+  Render both PNGs from the repo root with:   node docs/diagrams/render.mjs
+  Icons: Lucide (https://lucide.dev), ISC License. See docs/diagrams/README.md.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SubTrack architecture</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --accent: #2563eb;
+    --accent-soft: #dbeafe;
+    --on-accent: #ffffff;
+    --panel-a: #eff6ff;
+    --panel-a-border: #dbeafe;
+    --panel-a-label: #1d4ed8;
+    --panel-b: #f1f5f9;
+    --panel-b-border: #e2e8f0;
+    --panel-b-label: #475569;
+    --card: #ffffff;
+    --card-border: #e2e8f0;
+    --card-shadow: 0 6px 18px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.06);
+    --title: #0f172a;
+    --muted: #64748b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.18);
+      --on-accent: #ffffff;
+      --panel-a: rgba(37, 99, 235, 0.12);
+      --panel-a-border: rgba(96, 165, 250, 0.28);
+      --panel-a-label: #93c5fd;
+      --panel-b: #111827;
+      --panel-b-border: #1f2937;
+      --panel-b-label: #94a3b8;
+      --card: #1e293b;
+      --card-border: #334155;
+      --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      --title: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    .chip svg { stroke: #93c5fd; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 800px; height: 452px; background: var(--bg); }
+  body {
+    position: relative;
+    font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .panel { position: absolute; top: 24px; width: 300px; height: 404px; border-radius: 22px; border: 1px solid; }
+  .panel.browser { left: 24px; background: var(--panel-a); border-color: var(--panel-a-border); }
+  .panel.supabase { left: 476px; background: var(--panel-b); border-color: var(--panel-b-border); }
+  .label {
+    position: absolute; top: 18px; left: 20px;
+    font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .browser .label { color: var(--panel-a-label); }
+  .supabase .label { color: var(--panel-b-label); }
+
+  svg.wires { position: absolute; left: 0; top: 0; width: 800px; height: 452px; overflow: visible; }
+
+  .card {
+    position: absolute; width: 260px; height: 84px;
+    background: var(--card); border: 1px solid var(--card-border); border-radius: 15px;
+    box-shadow: var(--card-shadow);
+    display: flex; align-items: center; gap: 14px; padding: 0 16px;
+  }
+  .chip {
+    flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .chip svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .title { font-size: 16px; font-weight: 600; color: var(--title); white-space: nowrap; }
+  .sub { margin-top: 3px; font-size: 14px; color: var(--muted); white-space: nowrap; }
+
+  .pill {
+    position: absolute; transform: translate(-50%, -50%);
+    background: var(--accent); color: var(--on-accent);
+    font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap;
+    padding: 5px 10px; border-radius: 999px;
+  }
+  .pill.side { transform: translate(0, -50%); }
+  .step {
+    position: absolute; transform: translate(-50%, -50%);
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent); color: var(--on-accent);
+    font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    
+  }
+</style>
+</head>
+<body>
+  <div class="panel browser"><div class="label">Browser · React app</div></div>
+  <div class="panel supabase"><div class="label">Supabase</div></div>
+
+  <!-- Connectors sit above the panels and below the cards -->
+  <svg class="wires" viewBox="0 0 800 452" aria-hidden="true">
+    <defs>
+      <!-- Slim arrowhead; the tip sits exactly on the path end -->
+      <marker id="head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse">
+        <path d="M1,1.5 L11,6 L1,10.5 Q3,6 1,1.5 z" style="fill: var(--accent)"/>
+      </marker>
+    </defs>
+    <g style="stroke: var(--accent); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round;">
+      <!-- 1, 2: pages -> hooks -> services (card centres, x=174) -->
+      <path d="M174 162 V197" marker-end="url(#head)"/>
+      <path d="M174 286 V321" marker-end="url(#head)"/>
+      <!-- Services layer -> Supabase: one trunk leaves the card centre (y=366) and
+           branches at x=356 to the centre of each Supabase card -->
+      <path d="M305 366 H495" marker-end="url(#head)"/>
+      <path d="M356 366 V132 Q356 118 370 118 H495" marker-end="url(#head)"/>
+      <path d="M356 256 Q356 242 370 242 H495" marker-end="url(#head)"/>
+      <!-- Database functions -> Postgres -->
+      <path d="M566 323 V287" marker-end="url(#head)"/>
+      <!-- Auth -> Postgres: new-user trigger -->
+      <path d="M566 161 V197" stroke-dasharray="5 5" marker-end="url(#head)"/>
+    </g>
+    <!-- Junction dots where the trunk splits -->
+    <g style="fill: var(--accent)">
+      <circle cx="356" cy="366" r="4.5"/>
+      <circle cx="356" cy="256" r="4.5"/>
+    </g>
+  </svg>
+
+  <!-- Browser column -->
+  <div class="card" style="left:44px; top:76px">
+    <div class="chip"><svg viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></div>
+    <div><div class="title">Pages &amp; components</div><div class="sub">Dashboard, lists, forms</div></div>
+  </div>
+  <div class="card" style="left:44px; top:200px">
+    <div class="chip"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></div>
+    <div><div class="title">React Query hooks</div><div class="sub">src/hooks · cache, refetch</div></div>
+  </div>
+  <div class="card" style="left:44px; top:324px">
+    <div class="chip"><svg viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg></div>
+    <div><div class="title">Services layer</div><div class="sub">src/services · supabase-js</div></div>
+  </div>
+
+  <!-- Supabase column -->
+  <div class="card" style="left:496px; top:76px">
+    <div class="chip"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div>
+    <div><div class="title">Supabase Auth</div><div class="sub">Email and password</div></div>
+  </div>
+  <div class="card" style="left:496px; top:200px">
+    <div class="chip"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></div>
+    <div><div class="title">Postgres + RLS</div><div class="sub">Policies on every table</div></div>
+  </div>
+  <div class="card" style="left:496px; top:324px">
+    <div class="chip"><svg viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M9 17c2 0 2.8-1 2.8-2.8V10c0-2 1-3.3 3.2-3"/><path d="M9 11.2h5.7"/></svg></div>
+    <div><div class="title">Database functions</div><div class="sub">Invites, card defaults</div></div>
+  </div>
+
+  <!-- Labels on the connectors -->
+  <div class="step" style="left:144px; top:180px">1</div>
+  <div class="step" style="left:144px; top:304px">2</div>
+  <div class="pill" style="left:428px; top:118px">sign in</div>
+  <div class="pill" style="left:428px; top:242px">REST queries</div>
+  <div class="pill" style="left:428px; top:366px">rpc()</div>
+  <div class="pill side" style="left:582px; top:180px">new user → profile row</div>
+</body>
+</html>
